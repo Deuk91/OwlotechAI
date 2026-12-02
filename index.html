@@ -1,126 +1,23 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101522">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Owlotech AI">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Owlotech AI</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Owlotech AI"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Owlotech AI</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--panel2:#202b42;--line:#2c3952;--text:#f4f7ff;--muted:#a9b5ca;--blue:#77aaff;--blue2:#3979ed;--green:#69d7ad}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263d68 0%,var(--bg) 55%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;gap:12px;padding:18px 2px 14px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#8fc0ff,#3468d9);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 24px #0005}
-h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:13px}.spacer{flex:1}
-.pill{font-size:12px;border:1px solid #3c5378;border-radius:99px;padding:7px 10px;color:#cfe0ff;background:#172746}
-.card{background:#121b2cdd;border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0002}
-.row{display:flex;align-items:center;gap:10px}.row.wrap{flex-wrap:wrap}label{font-size:13px;color:var(--muted);display:block;margin:0 0 7px}
-select,input,textarea{width:100%;border:1px solid var(--line);background:#0d1525;color:var(--text);border-radius:12px;padding:13px;font:inherit;outline:none}
-select:focus,input:focus,textarea:focus{border-color:var(--blue)}
-button{border:0;border-radius:13px;padding:13px 15px;background:var(--blue2);color:white;font-weight:650;font-size:14px;cursor:pointer}
-button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
-button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
-button:disabled{opacity:.45}
-.small{font-size:12px;color:var(--muted);line-height:1.45}.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#e2b45b}.dot.ok{background:var(--green)}
-.chat{display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:48vh;overflow:auto;padding:4px 1px}
-.bubble{padding:12px 14px;border-radius:16px;max-width:90%;white-space:pre-wrap;line-height:1.45;font-size:14px}.bubble.user{align-self:flex-end;background:#285bb3}.bubble.ai{align-self:flex-start;background:#202b40;border:1px solid #34445f}
-.composer{display:flex;gap:8px;align-items:flex-end}.composer textarea{resize:vertical;min-height:48px;max-height:120px}.composer button{min-height:48px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tools button{flex:1}
-.preview{max-width:100%;max-height:180px;border-radius:12px;margin-top:8px}
-.hidden{display:none!important}.section-title{font-size:15px;font-weight:700;margin:0 0 12px}.settings-grid{display:grid;grid-template-columns:1fr;gap:12px}
-footer{text-align:center;padding:12px 4px 24px;color:var(--muted);font-size:11px}
-@media(min-width:600px){.settings-grid{grid-template-columns:1fr 1fr}.app{padding-left:24px;padding-right:24px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header>
- <div class="logo">◉</div><div><h1>Owlotech AI</h1><p>Tu asistente para las Lens AI</p></div><div class="spacer"></div><span class="pill">Gemini primero</span>
-</header>
-
-<section class="card">
- <div class="row"><div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Listo para configurar</span></div><div class="spacer"></div><button class="ghost" id="settingsToggle">Ajustes</button></div>
- <div id="settings" class="hidden" style="margin-top:16px">
-  <div class="settings-grid">
-   <div><label for="provider">Asistente predeterminado</label><select id="provider"><option value="gemini">Gemini</option><option value="openai">ChatGPT</option></select></div>
-   <div><label for="voice">Voz de respuesta</label><select id="voice"><option value="es-ES">Español (España)</option><option value="es-MX">Español (Latinoamérica)</option></select></div>
-   <div style="grid-column:1/-1"><label for="apiKey">Clave API del asistente seleccionado</label><input id="apiKey" type="password" placeholder="Pega aquí tu clave API" autocomplete="off"></div>
-  </div>
-  <div class="tools"><button id="saveKey">Usar clave en esta sesión</button><button class="secondary" id="clearKey">Borrar clave</button></div>
-  <p class="small">La clave se mantiene solo en la memoria de esta pestaña; no se guarda en el dispositivo ni se envía a ningún servidor propio. La llamada va directamente al proveedor elegido. No compartas esta página con otras personas mientras uses tu clave.</p>
- </div>
-</section>
-
-<section class="card">
- <p class="section-title">Conversación</p>
- <div id="chat" class="chat"><div class="bubble ai">¡Hola! Soy Owlotech AI. Selecciona Gemini o ChatGPT en Ajustes, añade tu clave API y podremos conversar. Más adelante conectaremos las funciones propias de las gafas.</div></div>
- <div class="composer">
-  <textarea id="prompt" rows="1" placeholder="Escribe o dicta tu pregunta…"></textarea>
-  <button id="send" aria-label="Enviar">Enviar</button>
- </div>
- <div class="tools">
-  <button class="secondary" id="mic">🎙️ Hablar</button>
-  <button class="secondary" id="speakToggle">🔊 Voz activada</button>
-  <button class="secondary" id="photo">📷 Añadir foto</button>
-  <input id="photoInput" type="file" accept="image/*" capture="environment" class="hidden">
- </div>
- <p class="small" id="photoLabel">Puedes añadir una foto desde la cámara o la fototeca. El análisis visual está disponible con Gemini en esta versión inicial.</p>
-</section>
-
-<section class="card">
- <p class="section-title">Owlotech Lens AI</p>
- <div class="status"><span class="dot"></span><span>Gafas no conectadas / prueba pendiente</span></div>
- <p class="small" style="margin-bottom:0">Esta web-app todavía no puede controlar directamente la cámara, los botones ni los archivos de las gafas. iOS Safari no ofrece acceso general a Bluetooth LE mediante Web Bluetooth. Tendremos que validar un SDK compatible y, posiblemente, crear una app nativa firmada para añadir esos controles.</p>
-</section>
-<footer>Owlotech AI · Prototipo personal · Gemini es el asistente predeterminado</footer>
-</div>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--panel2:#202b42;--line:#2c3952;--text:#f4f7ff;--muted:#a9b5ca;--blue:#77aaff;--blue2:#3979ed;--green:#69d7ad}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263d68 0%,var(--bg) 55%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;gap:12px;padding:18px 2px 14px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#8fc0ff,#3468d9);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 24px #0005}h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:13px}.spacer{flex:1}.pill{font-size:12px;border:1px solid #3c5378;border-radius:99px;padding:7px 10px;color:#cfe0ff;background:#172746}.card{background:#121b2cdd;border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0002}.row{display:flex;align-items:center;gap:10px}.row.wrap{flex-wrap:wrap}label{font-size:13px;color:var(--muted);display:block;margin:0 0 7px}select,input,textarea{width:100%;border:1px solid var(--line);background:#0d1525;color:var(--text);border-radius:12px;padding:13px;font:inherit;outline:none}select:focus,input:focus,textarea:focus{border-color:var(--blue)}button{border:0;border-radius:13px;padding:13px 15px;background:var(--blue2);color:white;font-weight:650;font-size:14px;cursor:pointer}button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}button:disabled{opacity:.45}.small{font-size:12px;color:var(--muted);line-height:1.45}.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#e2b45b}.dot.ok{background:var(--green)}.chat{display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:48vh;overflow:auto;padding:4px 1px}.bubble{padding:12px 14px;border-radius:16px;max-width:90%;white-space:pre-wrap;line-height:1.45;font-size:14px}.bubble.user{align-self:flex-end;background:#285bb3}.bubble.ai{align-self:flex-start;background:#202b40;border:1px solid #34445f}.composer{display:flex;gap:8px;align-items:flex-end}.composer textarea{resize:vertical;min-height:48px;max-height:120px}.composer button{min-height:48px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tools button{flex:1}.hidden{display:none!important}.section-title{font-size:15px;font-weight:700;margin:0 0 12px}.settings-grid{display:grid;grid-template-columns:1fr;gap:12px}footer{text-align:center;padding:12px 4px 24px;color:var(--muted);font-size:11px}@media(min-width:600px){.settings-grid{grid-template-columns:1fr 1fr}.app{padding-left:24px;padding-right:24px}}
+</style></head>
+<body><div class="app">
+<header><div class="logo">◉</div><div><h1>Owlotech AI</h1><p>Tu asistente para las Lens AI</p></div><div class="spacer"></div><span class="pill">Gemini primero</span></header>
+<section class="card"><div class="row"><div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Listo para configurar</span></div><div class="spacer"></div><button class="ghost" id="settingsToggle">Ajustes</button></div><div id="settings" class="hidden" style="margin-top:16px"><div class="settings-grid"><div><label for="provider">Asistente predeterminado</label><select id="provider"><option value="gemini">Gemini</option><option value="openai">ChatGPT</option></select></div><div><label for="voice">Voz de respuesta</label><select id="voice"><option value="es-ES">Español (España)</option></select></div><div style="grid-column:1/-1"><label for="apiKey">Clave API del asistente seleccionado</label><input id="apiKey" type="password" placeholder="Pega aquí tu clave API" autocomplete="off"></div></div><div class="tools"><button id="saveKey">Usar clave en esta sesión</button><button class="secondary" id="clearKey">Borrar clave</button></div><p class="small">La clave se mantiene solo en la memoria de esta pestaña; no se guarda en el dispositivo ni se envía a ningún servidor propio. La llamada va directamente al proveedor elegido. No compartas esta página con otras personas mientras uses tu clave.</p></div></section>
+<section class="card"><p class="section-title">Conversación</p><div id="chat" class="chat"><div class="bubble ai">¡Hola! Soy Owlotech AI. Selecciona Gemini o ChatGPT en Ajustes, añade tu clave API y podremos conversar. Te responderé siempre en español de España.</div></div><div class="composer"><textarea id="prompt" rows="1" placeholder="Escribe o dicta tu pregunta…"></textarea><button id="send" aria-label="Enviar">Enviar</button></div><div class="tools"><button class="secondary" id="mic">🎙️ Hablar</button><button class="secondary" id="speakToggle">🔊 Voz activada</button><button class="secondary" id="photo">📷 Añadir foto</button><input id="photoInput" type="file" accept="image/*" capture="environment" class="hidden"></div><p class="small" id="photoLabel">Puedes añadir una foto desde la cámara o la fototeca. El análisis visual está disponible con Gemini en esta versión inicial.</p></section>
+<section class="card"><p class="section-title">Owlotech Lens AI</p><div class="status"><span class="dot"></span><span>Gafas no conectadas / prueba pendiente</span></div><p class="small" style="margin-bottom:0">Esta web-app todavía no puede controlar directamente la cámara, los botones ni los archivos de las gafas. iOS Safari no ofrece acceso general a Bluetooth LE mediante Web Bluetooth. Tendremos que validar un SDK compatible y, posiblemente, crear una app nativa firmada para añadir esos controles.</p></section><footer>Owlotech AI · Prototipo personal · Gemini es el asistente predeterminado</footer></div>
 <script>
-let activeKey = "";
-let selectedPhoto = null;
-let voiceOn = true;
-const $ = id => document.getElementById(id);
-const chat = $("chat");
-function status(msg, ok=false){$("statusText").textContent=msg;$("statusDot").className=ok?"dot ok":"dot"}
-function addBubble(text,who="ai"){const b=document.createElement("div");b.className="bubble "+who;b.textContent=text;chat.appendChild(b);chat.scrollTop=chat.scrollHeight;return b}
-$("settingsToggle").onclick=()=>{$("settings").classList.toggle("hidden")};
-$("provider").onchange=()=>{activeKey="";$("apiKey").value="";status("Añade la clave API de "+$("provider").selectedOptions[0].textContent)};
-$("saveKey").onclick=()=>{activeKey=$("apiKey").value.trim();status(activeKey?"Clave lista para esta sesión":"Introduce una clave API",!!activeKey)};
-$("clearKey").onclick=()=>{activeKey="";$("apiKey").value="";status("Clave borrada")};
-$("photo").onclick=()=>$("photoInput").click();
-$("photoInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{selectedPhoto={data:reader.result.split(",")[1],mime:f.type||"image/jpeg"};$("photoLabel").textContent="Foto preparada: "+f.name;addBubble("📷 He añadido una foto para analizar.","user");};reader.readAsDataURL(f)};
-$("speakToggle").onclick=()=>{voiceOn=!voiceOn;$("speakToggle").textContent=voiceOn?"🔊 Voz activada":"🔇 Voz desactivada"};
-function speak(text){if(!voiceOn||!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$("voice").value;speechSynthesis.speak(u)}
-async function askGemini(prompt){
- const parts=[{text:prompt}];if(selectedPhoto)parts.push({inline_data:{mime_type:selectedPhoto.mime,data:selectedPhoto.data}});
- const url="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(activeKey);
- const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts}]})});
- const j=await r.json();if(!r.ok)throw new Error(j.error?.message||"Error de Gemini");return j.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"No he recibido texto de Gemini.";
-}
-async function askOpenAI(prompt){
- const content=[{type:"input_text",text:prompt}];
- if(selectedPhoto)content.push({type:"input_image",image_url:"data:"+selectedPhoto.mime+";base64,"+selectedPhoto.data});
- const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+activeKey,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-4.1-mini",input:[{role:"user",content}]})});
- const j=await r.json();if(!r.ok)throw new Error(j.error?.message||"Error de OpenAI");return (j.output||[]).flatMap(x=>x.content||[]).map(x=>x.text||"").filter(Boolean).join("\n")||"No he recibido texto de ChatGPT.";
-}
-async function send(){
- const prompt=$("prompt").value.trim();if(!prompt&&!selectedPhoto)return;
- if(!activeKey){$("settings").classList.remove("hidden");status("Añade y activa tu clave API");addBubble("Antes de enviar, abre Ajustes, pega tu clave API y pulsa «Usar clave en esta sesión».");return}
- $("prompt").value="";addBubble(prompt||"Describe esta foto, por favor.","user");const wait=addBubble("Pensando…");$("send").disabled=true;
- try{const answer=$("provider").value==="gemini"?await askGemini(prompt||"Describe esta imagen con detalle."):await askOpenAI(prompt||"Describe esta imagen con detalle.");wait.textContent=answer;speak(answer);selectedPhoto=null;$("photoInput").value="";$("photoLabel").textContent="Puedes añadir una foto desde la cámara o la fototeca."}
- catch(e){wait.textContent="No se pudo completar: "+e.message;status("Error en la consulta")}
- finally{$("send").disabled=false;chat.scrollTop=chat.scrollHeight}
-}
-$("send").onclick=send;
-$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
-$("mic").onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){status("Dictado no disponible en este navegador");addBubble("Tu navegador no ofrece reconocimiento de voz web. Puedes usar el dictado del teclado del iPhone.");return}
- const rec=new SR();rec.lang=$("voice").value;rec.interimResults=false;rec.onstart=()=>status("Escuchando…",true);rec.onerror=e=>status("Micrófono: "+e.error);rec.onresult=e=>{$("prompt").value=e.results[0][0].transcript;status("Dictado listo",true)};rec.onend=()=>status("Listo",true);rec.start();
-};
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script>
-</body></html>
+let activeKey="";let selectedPhoto=null;let voiceOn=true;const $=id=>document.getElementById(id);const chat=$("chat");const SPANISH_SPAIN="Responde siempre en español de España (es-ES). Utiliza vocabulario, expresiones, ortografía y formas de tratamiento habituales en España. Evita expresiones, conjugaciones y vocabulario propios del español latinoamericano. Mantén un tono natural y claro.";
+function status(msg,ok=false){$("statusText").textContent=msg;$("statusDot").className=ok?"dot ok":"dot"}function addBubble(text,who="ai"){const b=document.createElement("div");b.className="bubble "+who;b.textContent=text;chat.appendChild(b);chat.scrollTop=chat.scrollHeight;return b}
+$("settingsToggle").onclick=()=>$("settings").classList.toggle("hidden");$("provider").onchange=()=>{activeKey="";$("apiKey").value="";status("Añade la clave API de "+$("provider").selectedOptions[0].textContent)};$("saveKey").onclick=()=>{activeKey=$("apiKey").value.trim();status(activeKey?"Clave lista para esta sesión":"Introduce una clave API",!!activeKey)};$("clearKey").onclick=()=>{activeKey="";$("apiKey").value="";status("Clave borrada")};$("photo").onclick=()=>$("photoInput").click();
+$("photoInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{selectedPhoto={data:reader.result.split(",")[1],mime:f.type||"image/jpeg"};$("photoLabel").textContent="Foto preparada: "+f.name;addBubble("📷 He añadido una foto para analizar.","user")};reader.readAsDataURL(f)};
+$("speakToggle").onclick=()=>{voiceOn=!voiceOn;$("speakToggle").textContent=voiceOn?"🔊 Voz activada":"🔇 Voz desactivada"};function speak(text){if(!voiceOn||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-ES";const voices=speechSynthesis.getVoices();u.voice=voices.find(v=>v.lang.toLowerCase()==="es-es")||voices.find(v=>v.lang.toLowerCase().startsWith("es-es"))||null;u.rate=1;speechSynthesis.speak(u)}
+async function askGemini(prompt){const parts=[{text:prompt}];if(selectedPhoto)parts.push({inline_data:{mime_type:selectedPhoto.mime,data:selectedPhoto.data}});const url="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+encodeURIComponent(activeKey);const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system_instruction:{parts:[{text:SPANISH_SPAIN}]},contents:[{parts}]})});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||"Error de Gemini");return j.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"No he recibido texto de Gemini."}
+async function askOpenAI(prompt){const content=[{type:"input_text",text:prompt}];if(selectedPhoto)content.push({type:"input_image",image_url:"data:"+selectedPhoto.mime+";base64,"+selectedPhoto.data});const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+activeKey,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-4.1-mini",instructions:SPANISH_SPAIN,input:[{role:"user",content}]})});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||"Error de OpenAI");return(j.output||[]).flatMap(x=>x.content||[]).map(x=>x.text||"").filter(Boolean).join("\n")||"No he recibido texto de ChatGPT."}
+async function send(){const prompt=$("prompt").value.trim();if(!prompt&&!selectedPhoto)return;if(!activeKey){$("settings").classList.remove("hidden");status("Añade y activa tu clave API");addBubble("Antes de enviar, abre Ajustes, pega tu clave API y pulsa «Usar clave en esta sesión».");return}$("prompt").value="";addBubble(prompt||"Describe esta foto, por favor.","user");const wait=addBubble("Pensando…");$("send").disabled=true;try{const answer=$("provider").value==="gemini"?await askGemini(prompt||"Describe esta imagen con detalle."):await askOpenAI(prompt||"Describe esta imagen con detalle.");wait.textContent=answer;speak(answer);selectedPhoto=null;$("photoInput").value="";$("photoLabel").textContent="Puedes añadir una foto desde la cámara o la fototeca."}catch(e){wait.textContent="No se pudo completar: "+e.message;status("Error en la consulta")}finally{$("send").disabled=false;chat.scrollTop=chat.scrollHeight}}
+$("send").onclick=send;$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});$("mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status("Dictado no disponible en este navegador");addBubble("Tu navegador no ofrece reconocimiento de voz web. Puedes usar el dictado del teclado del iPhone.");return}const rec=new SR();rec.lang="es-ES";rec.interimResults=false;rec.onstart=()=>status("Escuchando…",true);rec.onerror=e=>status("Micrófono: "+e.error);rec.onresult=e=>{$("prompt").value=e.results[0][0].transcript;status("Dictado listo",true)};rec.onend=()=>status("Listo",true);rec.start()};if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
